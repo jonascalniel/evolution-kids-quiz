@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Quiz rápido para descobrir por onde começar a alfabetização do seu filho ou da sua filha com o Evolution Kids." />
+    <link rel="icon" href="data:," />
+    <title>Evolution Kids | Quiz rápido</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef6ff;
+        --bg-dot: #d7e9fb;
+        --card: #ffffff;
+        --ink: #17324f;
+        --muted: #5b7186;
+        --line: #dce8f2;
+        --navy: #17456e;
+        --teal: #0e9f8a;
+        --teal-dark: #07806e;
+        --coral: #ff6b57;
+        --sun: #ffb703;
+        --violet: #7c5cd6;
+        --sky: #2d9cdb;
+        --pink: #ef5da8;
+        --soft-teal: #e2f6f1;
+        --soft-sun: #fff3d6;
+        --soft-sky: #e3f2fd;
+        --soft-coral: #ffe9e5;
+        --shadow: 0 24px 60px rgba(23, 69, 110, 0.16);
+        --option-shadow: 0 3px 0 var(--line);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1b2a;
+          --bg-dot: #16304a;
+          --card: #152a3f;
+          --ink: #f2f7fc;
+          --muted: #aec3d6;
+          --line: #29465f;
+          --navy: #bfe0ff;
+          --soft-teal: #123c36;
+          --soft-sun: #40320f;
+          --soft-sky: #16344d;
+          --soft-coral: #46241f;
+          --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+          --option-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--bg-dot) 2.2px, transparent 2.3px);
+        background-size: 26px 26px;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 10px; }
+      h1:focus, h2:focus { outline: none; }
+
+      .wrap {
+        position: relative;
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 22px 16px 30px;
+      }
+      /* Floating letter tiles, desktop only */
+      .float-tile {
+        position: absolute;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 64px; height: 64px;
+        border-radius: 18px;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: 34px;
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(23, 69, 110, 0.22);
+        user-select: none;
+      }
+      @media (min-width: 980px) {
+        .wrap { padding-top: 44px; }
+        .float-tile { display: flex; }
+        .ft-a { left: -150px; top: 120px; background: var(--coral); transform: rotate(-9deg); }
+        .ft-b { left: -110px; top: 300px; background: var(--teal); transform: rotate(7deg); width: 54px; height: 54px; font-size: 28px; }
+        .ft-c { right: -150px; top: 170px; background: var(--sun); color: #6b4a00; transform: rotate(8deg); }
+        .ft-d { right: -105px; top: 360px; background: var(--violet); transform: rotate(-7deg); width: 54px; height: 54px; font-size: 28px; }
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .brand-tiles { display: flex; gap: 4px; }
+      .brand-tiles span {
+        display: flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px;
+        border-radius: 9px;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700; font-size: 17px; color: #fff;
+      }
+      .brand-tiles span:nth-child(1) { background: var(--coral); transform: rotate(-6deg); }
+      .brand-tiles span:nth-child(2) { background: var(--sun); color: #6b4a00; transform: rotate(4deg); }
+      .brand-tiles span:nth-child(3) { background: var(--teal); transform: rotate(-3deg); }
+      .brand-name {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: 21px;
+        letter-spacing: 0.2px;
+        color: var(--navy);
+      }
+      .brand-name em { font-style: normal; color: var(--coral); }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: 26px 22px 24px;
+      }
+      @media (min-width: 640px) { .card { padding: 36px 40px 32px; } }
+
+      .progress-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .back-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 44px;
+        padding: 8px 12px 8px 8px;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 14px;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      .back-btn:hover { border-color: var(--sky); color: var(--navy); }
+      .back-btn[hidden] { display: none; }
+      .progress-track {
+        flex: 1;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--teal), var(--sky));
+        transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .progress-label {
+        flex: 0 0 auto;
+        font-size: 13px;
+        font-weight: 900;
+        color: var(--muted);
+        min-width: 52px;
+        text-align: right;
+      }
+
+      .screen { animation: screen-in 0.32s ease both; }
+      @keyframes screen-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .screen { animation: none; }
+        .progress-fill { transition: none; }
+        * { transition: none !important; }
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--soft-sun);
+        color: #8a5d00;
+        font-size: 12.5px;
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      @media (prefers-color-scheme: dark) { .eyebrow { color: #ffd97a; } }
+      h1, h2 {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        color: var(--navy);
+        margin: 0 0 8px;
+        line-height: 1.18;
+        text-wrap: balance;
+      }
+      h1 { font-size: clamp(26px, 6.4vw, 34px); }
+      h2 { font-size: clamp(24px, 5.8vw, 31px); }
+      .lead { margin: 0 0 22px; color: var(--muted); font-size: 16.5px; line-height: 1.5; font-weight: 600; }
+
+      .options { display: grid; gap: 12px; }
+      .options.grid-2 { grid-template-columns: 1fr 1fr; }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 68px;
+        padding: 14px 16px;
+        text-align: left;
+        background: var(--card);
+        border: 2.5px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--option-shadow);
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.3;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      }
+      .option:hover { border-color: var(--sky); }
+      .option:active { transform: scale(0.985); }
+      .option.selected { border-color: var(--teal); background: var(--soft-teal); }
+      .option .chev { margin-left: auto; color: var(--muted); flex: 0 0 auto; }
+      .option.selected .chev { color: var(--teal-dark); }
+
+      .tile {
+        flex: 0 0 auto;
+        display: flex; align-items: center; justify-content: center;
+        min-width: 48px; height: 48px;
+        padding: 0 8px;
+        border-radius: 14px;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: 21px;
+        color: #fff;
+      }
+      .tile.coral { background: var(--coral); }
+      .tile.sun { background: var(--sun); color: #6b4a00; }
+      .tile.teal { background: var(--teal); }
+      .tile.violet { background: var(--violet); }
+      .tile.sky { background: var(--sky); }
+      .tile.pink { background: var(--pink); }
+      .tile.small-word { font-size: 16px; letter-spacing: 1px; }
+
+      .option.age { flex-direction: column; justify-content: center; gap: 6px; min-height: 118px; text-align: center; padding: 18px 10px; }
+      .option.age .age-num { font-family: "Fredoka", sans-serif; font-size: 46px; font-weight: 700; line-height: 1; }
+      .option.age .age-unit { font-size: 15px; color: var(--muted); font-weight: 800; }
+      .age-4 .age-num { color: var(--coral); }
+      .age-5 .age-num { color: #e08f00; }
+      .age-6 .age-num { color: var(--teal); }
+      .age-7 .age-num { color: var(--violet); }
+      .option.age.selected { border-color: var(--teal); }
+
+      .icon-badge {
+        flex: 0 0 auto;
+        display: flex; align-items: center; justify-content: center;
+        width: 48px; height: 48px;
+        border-radius: 14px;
+      }
+      .icon-badge svg { width: 26px; height: 26px; }
+      .icon-badge.coral { background: var(--soft-coral); color: var(--coral); }
+      .icon-badge.sky { background: var(--soft-sky); color: var(--sky); }
+      .icon-badge.sun { background: var(--soft-sun); color: #d98e00; }
+      .icon-badge.teal { background: var(--soft-teal); color: var(--teal-dark); }
+      .icon-badge.violet { background: #ece5fb; color: var(--violet); }
+      @media (prefers-color-scheme: dark) { .icon-badge.violet { background: #2c2350; } }
+
+      .trust-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+      .trust-row span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--soft-sky);
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .trust-row svg { width: 15px; height: 15px; color: var(--teal-dark); }
+
+      /* Reinforcement screen */
+      .week {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        margin: 26px 0 8px;
+      }
+      .week-day { flex: 1; text-align: center; }
+      .week-dot {
+        width: 42px; height: 42px;
+        margin: 0 auto 7px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        color: #fff;
+      }
+      .week-day small { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+      .reinforce-note {
+        margin: 18px 0 24px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: var(--soft-teal);
+        font-size: 16px;
+        line-height: 1.55;
+        font-weight: 700;
+      }
+      .reinforce-note strong { color: var(--teal-dark); }
+      @media (prefers-color-scheme: dark) { .reinforce-note strong { color: #5fe3cb; } }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 64px;
+        padding: 16px 22px;
+        border: none;
+        border-radius: 18px;
+        background: var(--teal);
+        color: #fff;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+        text-decoration: none;
+        box-shadow: 0 5px 0 var(--teal-dark);
+        transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+      }
+      .cta:hover { background: #0db39a; }
+      .cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--teal-dark); }
+      .cta.coral { background: var(--coral); box-shadow: 0 5px 0 #d94f3d; }
+      .cta.coral:hover { background: #ff7d6a; }
+      .cta.coral:active { box-shadow: 0 2px 0 #d94f3d; }
+
+      /* Final offer */
+      .summary {
+        margin: 0 0 18px;
+        padding: 6px 18px;
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        list-style: none;
+      }
+      .summary li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 11px 0;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      .summary li + li { border-top: 1.5px dashed var(--line); }
+      .summary .k { color: var(--muted); font-weight: 700; flex: 0 0 auto; }
+      .summary .v { font-weight: 900; text-align: right; }
+
+      .recommend {
+        padding: 18px;
+        border-radius: 18px;
+        background: var(--soft-sun);
+        margin-bottom: 22px;
+      }
+      .recommend h3 {
+        margin: 0 0 6px;
+        font-family: "Fredoka", sans-serif;
+        font-weight: 600;
+        font-size: 19px;
+        color: var(--navy);
+      }
+      .recommend p { margin: 0; font-size: 15.5px; line-height: 1.55; font-weight: 700; }
+      .recommend p + p { margin-top: 8px; }
+
+      .includes { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; }
+      .includes li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.45; font-weight: 700; }
+      .includes .check {
+        flex: 0 0 auto;
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        background: var(--teal);
+        color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        margin-top: 1px;
+      }
+      .includes .check svg { width: 15px; height: 15px; }
+      .includes strong { font-weight: 900; }
+
+      .price-box {
+        text-align: center;
+        padding: 20px 18px 18px;
+        border: 2.5px solid var(--line);
+        border-radius: 20px;
+        margin-bottom: 16px;
+      }
+      .price-label { font-size: 14px; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+      .price { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; color: var(--navy); }
+      .price small { font-size: 24px; font-weight: 600; }
+      .guarantee {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 10px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--soft-teal);
+        color: var(--teal-dark);
+        font-size: 14px;
+        font-weight: 900;
+      }
+      @media (prefers-color-scheme: dark) { .guarantee { color: #5fe3cb; } }
+      .guarantee svg { width: 17px; height: 17px; }
+
+      .cta-note { text-align: center; color: var(--muted); font-size: 13.5px; font-weight: 700; margin: 12px 0 0; line-height: 1.5; }
+      .secondary-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        margin-top: 10px;
+        padding: 12px 18px;
+        border: 2.5px solid var(--line);
+        border-radius: 16px;
+        color: var(--navy);
+        font-weight: 900;
+        font-size: 16px;
+        text-decoration: none;
+        transition: border-color 0.15s ease;
+      }
+      .secondary-link:hover { border-color: var(--sky); }
+      .restart {
+        display: block;
+        margin: 16px auto 0;
+        padding: 10px 16px;
+        min-height: 44px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 14.5px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px;
+        padding: 0; margin: -1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <span class="float-tile ft-a" aria-hidden="true">A</span>
+      <span class="float-tile ft-b" aria-hidden="true">B</span>
+      <span class="float-tile ft-c" aria-hidden="true">C</span>
+      <span class="float-tile ft-d" aria-hidden="true">D</span>
+
+      <div class="brand" aria-hidden="true">
+        <span class="brand-tiles"><span>A</span><span>B</span><span>C</span></span>
+        <span class="brand-name">Evolution <em>Kids</em></span>
+      </div>
+
+      <main class="card">
+        <div class="progress-row">
+          <button type="button" class="back-btn" id="backBtn" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            Voltar
+          </button>
+          <div class="progress-track" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso do quiz">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-label" id="progressLabel"></span>
+        </div>
+
+        <div id="screen" aria-live="polite"></div>
+      </main>
+
+      <footer>
+        Evolution Kids, alfabetização em casa para crianças de 4 a 7 anos.<br />
+        Página feita com ajuda de IA.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+        var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+
+        function icon(name) {
+          var paths = {
+            phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+            book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+            folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
+            compass: '<circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+            clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/>',
+            printer: '<path d="M7 8V3.5h10V8"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13.5h10V21H7z"/>',
+            screen: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/>',
+            both: '<rect x="2.5" y="5" width="13" height="10" rx="2"/><path d="M18.5 9.5h1A2 2 0 0 1 21.5 11.5v6A2 2 0 0 1 19.5 19.5h-9A2 2 0 0 1 8.5 17.5v-1"/>',
+            shield: '<path d="M12 3l7.5 2.8v5.4c0 4.8-3.2 8-7.5 9.8-4.3-1.8-7.5-5-7.5-9.8V5.8L12 3z"/><path d="M9 11.8l2.2 2.2 4-4.4"/>',
+            heart: '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.9 1.1 5 2.8 1.1-1.7 3-2.8 5-2.8 3.4 0 5.6 3.4 4.3 6.8C19.5 15.9 12 20.5 12 20.5z"/>'
+          };
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + "</svg>";
+        }
+
+        var QUESTIONS = [
+          {
+            id: "idade",
+            eyebrow: "Quiz rápido, sem cadastro",
+            title: "Quantos anos tem seu filho ou sua filha?",
+            lead: "Responda 5 perguntinhas e veja por onde começar a alfabetização em casa. Leva menos de 1 minuto.",
+            layout: "grid-2",
+            options: [
+              { value: "4", label: "4 anos", age: true },
+              { value: "5", label: "5 anos", age: true },
+              { value: "6", label: "6 anos", age: true },
+              { value: "7", label: "7 anos", age: true }
+            ],
+            trust: true
+          },
+          {
+            id: "leitura",
+            title: "Hoje, como está a leitura dele ou dela?",
+            lead: "Sem prova e sem julgamento. É só para indicar o ponto de partida certo.",
+            options: [
+              { value: "letras", label: "Ainda não conhece as letras", tile: "?", tileClass: "coral" },
+              { value: "sons", label: "Conhece letras e sons", tile: "A", tileClass: "sun" },
+              { value: "silabas", label: "Já junta sílabas", tile: "BA", tileClass: "teal small-word" },
+              { value: "palavras", label: "Já lê palavras", tile: "BOLA", tileClass: "violet small-word" }
+            ]
+          },
+          {
+            id: "preocupacao",
+            title: "O que mais preocupa você?",
+            lead: "Toda mãe e todo pai tem um ponto que aperta mais. Qual é o seu?",
+            options: [
+              { value: "tela", label: "Tela demais", icon: "phone", iconClass: "coral" },
+              { value: "escola", label: "Dificuldade na escola", icon: "book", iconClass: "sky" },
+              { value: "material", label: "Falta de material em casa", icon: "folder", iconClass: "sun" },
+              { value: "comeco", label: "Não sei por onde começar", icon: "compass", iconClass: "violet" }
+            ]
+          },
+          {
+            id: "tempo",
+            title: "Quanto tempo por dia você consegue dedicar?",
+            lead: "Seja sincero com a sua rotina. Pouco tempo todo dia vale mais que muito tempo uma vez só.",
+            options: [
+              { value: "10", label: "10 minutos", tile: "10", tileClass: "sky" },
+              { value: "20", label: "20 minutos", tile: "20", tileClass: "teal" },
+              { value: "30", label: "30 minutos ou mais", tile: "30+", tileClass: "violet small-word" }
+            ]
+          },
+          {
+            id: "formato",
+            title: "Você prefere material impresso ou na tela?",
+            lead: "O Evolution Kids é um PDF. Você escolhe como usar no dia a dia.",
+            options: [
+              { value: "impresso", label: "Impresso, no papel", icon: "printer", iconClass: "teal" },
+              { value: "tela", label: "Na tela, no celular ou tablet", icon: "screen", iconClass: "sky" },
+              { value: "dois", label: "Os dois, depende do dia", icon: "both", iconClass: "coral" }
+            ]
+          }
+        ];
+
+        var TOTAL_STEPS = QUESTIONS.length + 2; // 5 perguntas + reforço + oferta
+        var step = 0;
+        var answers = {};
+        var advancing = false;
+
+        var screenEl = document.getElementById("screen");
+        var backBtn = document.getElementById("backBtn");
+        var fillEl = document.getElementById("progressFill");
+        var labelEl = document.getElementById("progressLabel");
+        var barEl = document.getElementById("progressBar");
+
+        function setProgress() {
+          var pct = Math.round((step / (TOTAL_STEPS - 1)) * 100);
+          if (step === 0) pct = 8;
+          fillEl.style.width = pct + "%";
+          barEl.setAttribute("aria-valuenow", String(pct));
+          if (step < QUESTIONS.length) {
+            labelEl.textContent = (step + 1) + " de " + QUESTIONS.length;
+          } else if (step === QUESTIONS.length) {
+            labelEl.textContent = "Quase lá";
+          } else {
+            labelEl.textContent = "Pronto";
+          }
+          backBtn.hidden = step === 0;
+        }
+
+        function focusTitle() {
+          var h = screenEl.querySelector("h1, h2");
+          if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function optionHTML(q, opt) {
+          var selected = answers[q.id] === opt.value ? " selected" : "";
+          var inner = "";
+          if (opt.age) {
+            inner = '<span class="age-num">' + opt.value + '</span><span class="age-unit">anos</span>';
+            return '<button type="button" class="option age age-' + opt.value + selected + '" data-value="' + opt.value + '" aria-label="' + opt.label + '">' + inner + "</button>";
+          }
+          if (opt.tile) inner += '<span class="tile ' + opt.tileClass + '" aria-hidden="true">' + opt.tile + "</span>";
+          if (opt.icon) inner += '<span class="icon-badge ' + opt.iconClass + '" aria-hidden="true">' + icon(opt.icon) + "</span>";
+          inner += "<span>" + opt.label + "</span>" + CHEV;
+          return '<button type="button" class="option' + selected + '" data-value="' + opt.value + '">' + inner + "</button>";
+        }
+
+        function renderQuestion() {
+          var q = QUESTIONS[step];
+          var html = '<section class="screen">';
+          if (q.eyebrow) html += '<span class="eyebrow">' + q.eyebrow + "</span>";
+          html += (step === 0 ? "<h1>" : "<h2>") + q.title + (step === 0 ? "</h1>" : "</h2>");
+          html += '<p class="lead">' + q.lead + "</p>";
+          html += '<div class="options' + (q.layout ? " " + q.layout : "") + '" role="group" aria-label="Opções de resposta">';
+          q.options.forEach(function (opt) { html += optionHTML(q, opt); });
+          html += "</div>";
+          if (q.trust) {
+            html += '<div class="trust-row">' +
+              "<span>" + CHECK + "Para 4 a 7 anos</span>" +
+              "<span>" + CHECK + "Sem pedir seus dados</span>" +
+              "<span>" + CHECK + "Preço claro no final</span>" +
+              "</div>";
+          }
+          html += "</section>";
+          screenEl.innerHTML = html;
+
+          var buttons = screenEl.querySelectorAll(".option");
+          buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              if (advancing) return;
+              advancing = true;
+              answers[q.id] = btn.getAttribute("data-value");
+              buttons.forEach(function (b) { b.classList.remove("selected"); });
+              btn.classList.add("selected");
+              setTimeout(function () {
+                advancing = false;
+                step += 1;
+                render();
+              }, 260);
+            });
+          });
+        }
+
+        function renderReinforce() {
+          var tempo = answers.tempo || "10";
+          var tempoTexto = tempo === "30" ? "30 minutos ou mais" : tempo + " minutos";
+          var days = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"];
+          var colors = ["var(--coral)", "var(--sun)", "var(--teal)", "var(--sky)", "var(--violet)", "var(--pink)", "var(--teal)"];
+          var week = days.map(function (d, i) {
+            return '<div class="week-day"><div class="week-dot" style="background:' + colors[i] + '">' + (tempo === "30" ? "30" : tempo) + '</div><small>' + d + "</small></div>";
+          }).join("");
+
+          screenEl.innerHTML =
+            '<section class="screen">' +
+            '<span class="eyebrow">Um lembrete honesto</span>' +
+            "<h2>Constância vence intensidade.</h2>" +
+            '<p class="lead">Você disse que consegue ' + tempoTexto + " por dia. Isso já é suficiente para criar o hábito: um pouquinho todo dia, sem pressa e sem briga.</p>" +
+            '<div class="week" aria-hidden="true">' + week + "</div>" +
+            '<p class="sr-only">Uma atividade curta por dia, de segunda a domingo.</p>' +
+            '<div class="reinforce-note">Nenhum material faz milagre sozinho, e nós não prometemos prazo nem resultado. O que funciona é <strong>presença dos pais, rotina simples e atividades na ordem certa</strong>. É exatamente para isso que o Evolution Kids foi feito.</div>' +
+            '<button type="button" class="cta" id="seeResult">Ver minha recomendação' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+            "</section>";
+
+          document.getElementById("seeResult").addEventListener("click", function () {
+            step += 1;
+            render();
+          });
+        }
+
+        function labelFor(qid, value) {
+          var q = QUESTIONS.filter(function (item) { return item.id === qid; })[0];
+          var opt = q.options.filter(function (item) { return item.value === value; })[0];
+          return opt ? opt.label : "";
+        }
+
+        function renderOffer() {
+          var idade = answers.idade || "5";
+          var leitura = answers.leitura || "sons";
+          var preocupacao = answers.preocupacao || "comeco";
+          var tempo = answers.tempo || "10";
+          var formato = answers.formato || "impresso";
+
+          var pontoPartida = {
+            letras: "Comece pelo reconhecimento das letras e dos sons, sem pular etapas. Nessa fase, nomear a letra e ouvir o som dela já é um grande avanço.",
+            sons: "Como ele ou ela já conhece letras e sons, o próximo passo natural é juntar esses sons e formar as primeiras sílabas.",
+            silabas: "Como ele ou ela já junta sílabas, avance para a leitura de palavras curtas, sempre com calma e repetição.",
+            palavras: "Como ele ou ela já lê palavras, use as atividades para ganhar fluência, caprichar na escrita e fortalecer a confiança na leitura."
+          }[leitura];
+
+          var acolhimento = {
+            tela: "E para a sua maior preocupação, a tela demais: trocar alguns minutos de tela por uma atividade no papel, ao seu lado, já muda o clima da casa.",
+            escola: "E para a sua maior preocupação, a escola: reforçar em casa, com calma e sem cobrança, ajuda seu filho ou sua filha a chegar na sala de aula mais seguro.",
+            material: "E para a sua maior preocupação, a falta de material: com o PDF em mãos, você sempre tem a próxima atividade pronta, sem precisar procurar na internet toda semana.",
+            comeco: "E para a sua maior preocupação, não saber por onde começar: você não precisa montar um plano. É só seguir as atividades na ordem e avançar no ritmo da criança."
+          }[preocupacao];
+
+          var usoFormato = {
+            impresso: "Imprima só as páginas do dia e guarde o restante para depois. Assim você economiza tinta e papel.",
+            tela: "Abra o PDF na tela para escolher a atividade do dia e imprima apenas as páginas de escrever e recortar, que funcionam melhor no papel.",
+            dois: "Use a tela para escolher a atividade do dia e o papel para escrever, pintar e recortar. É a combinação que costuma funcionar melhor."
+          }[formato];
+
+          var tempoTexto = tempo === "30" ? "30 minutos ou mais" : tempo + " minutos";
+
+          var includes = [
+            "<strong>180 atividades imprimíveis</strong> de alfabetização, em ordem progressiva",
+            "<strong>PDF com 186 páginas</strong>, para usar em casa no seu ritmo",
+            "Feito para crianças de <strong>4 a 7 anos</strong>",
+            "Ensino tradicional atualizado, com <strong>princípios e valores tradicionais</strong>",
+            "Você imprime quantas vezes precisar, para repetir as atividades"
+          ].map(function (item) {
+            return '<li><span class="check" aria-hidden="true">' + CHECK + "</span><span>" + item + "</span></li>";
+          }).join("");
+
+          screenEl.innerHTML =
+            '<section class="screen">' +
+            '<span class="eyebrow">Sua recomendação</span>' +
+            "<h2>Por onde começar com seu filho ou sua filha de " + idade + " anos</h2>" +
+            '<p class="lead">Com base nas suas respostas, sem exagero e sem promessa milagrosa:</p>' +
+            '<ul class="summary">' +
+            '<li><span class="k">Idade</span><span class="v">' + idade + " anos</span></li>" +
+            '<li><span class="k">Leitura hoje</span><span class="v">' + labelFor("leitura", leitura) + "</span></li>" +
+            '<li><span class="k">Maior preocupação</span><span class="v">' + labelFor("preocupacao", preocupacao) + "</span></li>" +
+            '<li><span class="k">Tempo por dia</span><span class="v">' + tempoTexto + "</span></li>" +
+            '<li><span class="k">Formato</span><span class="v">' + labelFor("formato", formato) + "</span></li>" +
+            "</ul>" +
+            '<div class="recommend">' +
+            "<h3>Comece pelas atividades da faixa dos " + idade + " anos</h3>" +
+            "<p>" + pontoPartida + "</p>" +
+            "<p>" + acolhimento + "</p>" +
+            "<p>Reserve " + tempoTexto + " por dia, de preferência no mesmo horário. " + usoFormato + "</p>" +
+            "</div>" +
+            "<h2>O que você recebe</h2>" +
+            '<ul class="includes">' + includes + "</ul>" +
+            '<div class="price-box">' +
+            '<div class="price-label">Evolution Kids completo por</div>' +
+            '<div class="price"><small>R$</small> 19,90</div>' +
+            '<span class="guarantee">' + icon("shield") + "Garantia de 7 dias</span>" +
+            "</div>" +
+            '<a class="cta coral" href="https://go.hotmart.com/A109083485G" target="_blank" rel="noopener">Quero o Evolution Kids' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+            '<p class="cta-note">A compra é concluída na Hotmart, com pagamento seguro. Se não for para a sua família, você tem 7 dias de garantia para pedir o reembolso.</p>' +
+            '<a class="secondary-link" href="https://kids.startevolution.space/" target="_blank" rel="noopener">Conhecer a página oficial do Evolution Kids</a>' +
+            '<button type="button" class="restart" id="restartBtn">Refazer o quiz</button>' +
+            "</section>";
+
+          document.getElementById("restartBtn").addEventListener("click", function () {
+            answers = {};
+            step = 0;
+            render();
+          });
+        }
+
+        function render() {
+          setProgress();
+          if (step < QUESTIONS.length) renderQuestion();
+          else if (step === QUESTIONS.length) renderReinforce();
+          else renderOffer();
+          focusTitle();
+        }
+
+        backBtn.addEventListener("click", function () {
+          if (advancing || step === 0) return;
+          step -= 1;
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
